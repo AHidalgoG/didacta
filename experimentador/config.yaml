@@ -1,0 +1,5 @@
+url_api: http://127.0.0.1:8000/api
+timeout_s: 900
+computador: ''
+datasets: datasets
+resultados: resultados

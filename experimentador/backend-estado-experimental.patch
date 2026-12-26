@@ -1,0 +1,28 @@
+--- a/app/service.py
++++ b/app/service.py
+@@ -75,6 +75,7 @@
+         except ErrorAplicacion as exc:
+             ollama = {"disponible": False, "error": exc.datos()}
+         return {"backend": "disponible", "ollama": ollama, "rag": rag,
++                "experimentos": {"habilitados": self.config.experimentos.habilitados},
+                 "trabajo_pesado_activo": self.trabajo_pesado.locked()}
+ 
+     async def _indexar(self):
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -178,6 +178,7 @@
+     def test_modo_experimental_y_validacion(self):
+         caso = {"id_solicitud": "S1", "condicion": "E01", "mensaje": "Propón una actividad."}
+         with TestClient(self.app) as cliente:
++            self.assertIs(cliente.get("/api/estado").json()["experimentos"]["habilitados"], False)
+             self.assertEqual(cliente.post("/api/experimentos/ejecutar", json=caso).status_code, 404)
+             self.assertEqual(cliente.post("/api/mensajes", json={"url": "http://example.com"}).status_code, 422)
+             self.assertEqual(cliente.post("/api/conversaciones", json={"titulo": "Prueba"},
+@@ -186,6 +187,7 @@
+             self.assertEqual(cliente.get("/api/estado").json()["ollama"]["disponible"], True)
+         config = configuracion_temporal(self.temporal, experimentos=True)
+         with TestClient(crear_app(config, motor=self.motor)) as cliente:
++            self.assertIs(cliente.get("/api/estado").json()["experimentos"]["habilitados"], True)
+             resultado = cliente.post("/api/experimentos/ejecutar", json=caso).json()
+             self.assertEqual(resultado["estado"], "completado")
+             self.assertFalse(resultado["rag"]["habilitado"])

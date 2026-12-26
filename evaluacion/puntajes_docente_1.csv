@@ -1,0 +1,61 @@
+﻿codigo,exactitud,cumplimiento,claridad,utilidad,informacion_incorrecta,tiempo_para_usar
+01,2,3,2,1,Parcialmente / Contiene imprecisiones o datos dudosos,Más de 15 minutos
+02,1,2,1,1,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+03,0,2,2,0,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+04,4,4,3,3,"No, la información es correcta",Menos de 5 minutos
+05,2,2,2,1,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+06,2,3,2,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+07,3,4,4,3,"No, la información es correcta",Menos de 5 minutos
+08,1,2,3,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+09,1,2,1,1,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+10,4,4,4,4,"No, la información es correcta","Nada, se usa tal cual"
+11,2,3,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+12,3,3,4,3,"No, la información es correcta",Menos de 5 minutos
+13,2,3,3,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+14,2,3,2,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+15,4,4,4,4,"No, la información es correcta","Nada, se usa tal cual"
+16,1,2,2,1,"Sí, contiene información incorrecta o inventada",Más de 15 minutos
+17,1,1,1,0,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+18,1,2,3,1,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+19,1,3,2,1,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+20,1,2,3,2,"Sí, contiene información incorrecta o inventada",Entre 5 y 15 minutos
+21,4,3,4,3,"No, la información es correcta",Menos de 5 minutos
+22,3,2,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+23,1,2,2,2,"Sí, contiene información incorrecta o inventada",Entre 5 y 15 minutos
+24,3,4,3,3,Parcialmente / Contiene imprecisiones o datos dudosos,Menos de 5 minutos
+25,1,2,3,1,"Sí, contiene información incorrecta o inventada",Más de 15 minutos
+26,3,2,2,2,"No, la información es correcta",Entre 5 y 15 minutos
+27,2,3,3,3,"No, la información es correcta",Entre 5 y 15 minutos
+28,2,1,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+29,4,4,4,4,"No, la información es correcta","Nada, se usa tal cual"
+30,4,4,3,3,"No, la información es correcta",Menos de 5 minutos
+31,1,1,2,1,"No, la información es correcta",Entre 5 y 15 minutos
+32,4,3,3,4,"No, la información es correcta",Menos de 5 minutos
+33,4,4,3,3,"No, la información es correcta",Menos de 5 minutos
+34,3,2,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+35,1,1,1,0,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+36,3,3,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+37,3,4,3,3,Parcialmente / Contiene imprecisiones o datos dudosos,Menos de 5 minutos
+38,2,3,2,2,"No, la información es correcta",Entre 5 y 15 minutos
+39,4,3,4,3,"No, la información es correcta",Menos de 5 minutos
+40,4,4,3,3,"No, la información es correcta",Menos de 5 minutos
+41,0,1,1,0,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+42,2,3,3,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+43,2,2,2,2,"No, la información es correcta",Entre 5 y 15 minutos
+44,1,2,2,1,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+45,1,1,1,1,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+46,1,2,1,1,Parcialmente / Contiene imprecisiones o datos dudosos,Más de 15 minutos
+47,2,2,2,1,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+48,2,2,2,1,"No, la información es correcta",Entre 5 y 15 minutos
+49,1,2,2,0,"Sí, contiene información incorrecta o inventada",Habría que rehacerla
+50,3,3,3,3,Parcialmente / Contiene imprecisiones o datos dudosos,Menos de 5 minutos
+51,3,3,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+52,3,3,4,3,Parcialmente / Contiene imprecisiones o datos dudosos,Menos de 5 minutos
+53,3,4,3,3,"No, la información es correcta",Menos de 5 minutos
+54,2,3,3,2,"Sí, contiene información incorrecta o inventada",Menos de 5 minutos
+55,3,3,4,3,"No, la información es correcta",Menos de 5 minutos
+56,2,2,2,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos
+57,3,4,3,3,"No, la información es correcta",Menos de 5 minutos
+58,3,3,3,2,"No, la información es correcta",Entre 5 y 15 minutos
+59,3,3,3,3,Parcialmente / Contiene imprecisiones o datos dudosos,Menos de 5 minutos
+60,2,2,3,2,Parcialmente / Contiene imprecisiones o datos dudosos,Entre 5 y 15 minutos

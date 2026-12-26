@@ -1,0 +1,61 @@
+﻿codigo,id_solicitud,condicion,curso,asignatura,motivo_finalizacion,id_experimento,computador,semilla_orden
+01,V10,E02,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+02,V04,E04,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+03,V01,E03,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+04,V14,E01,4° básico,Matemática,length,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+05,V09,E03,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+06,V07,E03,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+07,V11,E04,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+08,V13,E01,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+09,V04,E03,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+10,V01,E02,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+11,V12,E04,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+12,V13,E04,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+13,V06,E04,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+14,V15,E01,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+15,V06,E02,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+16,V02,E04,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+17,V03,E03,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+18,V12,E01,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+19,V04,E02,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+20,V01,E01,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+21,V02,E02,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+22,V07,E02,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+23,V08,E02,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+24,V02,E01,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+25,V05,E04,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+26,V10,E04,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+27,V06,E01,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+28,V08,E03,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+29,V13,E02,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+30,V11,E02,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+31,V08,E04,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+32,V05,E03,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+33,V09,E02,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+34,V07,E01,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+35,V03,E04,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+36,V05,E02,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+37,V11,E03,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+38,V15,E02,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+39,V01,E04,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+40,V11,E01,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+41,V03,E02,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+42,V09,E01,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+43,V14,E04,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+44,V12,E03,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+45,V03,E01,3° básico,Lenguaje y Comunicación,length,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+46,V10,E01,3° básico,Ciencias Naturales,length,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+47,V15,E04,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+48,V14,E03,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+49,V04,E01,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+50,V12,E02,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+51,V15,E03,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+52,V08,E01,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+53,V05,E01,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+54,V06,E03,4° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+55,V13,E03,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+56,V02,E03,3° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+57,V14,E02,4° básico,Matemática,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+58,V09,E04,3° básico,Lenguaje y Comunicación,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+59,V07,E04,4° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221
+60,V10,E03,3° básico,Ciencias Naturales,stop,b2393ad2-666f-4524-9858-403d4dc35b54,PC-01,20261221

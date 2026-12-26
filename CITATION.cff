@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Si usas este trabajo, por favor cítalo así."
+title: "Didacta: revisión sistemática y prototipado de LLMs Local-First con RAG y QLoRA para apoyo docente en entornos con conectividad limitada"
+type: software
+authors:
+  - family-names: Hidalgo
+    given-names: Alonso
+  - family-names: Meza
+    given-names: Francisco
+date-released: 2026-12-26
+version: 1.0-tesis
+keywords:
+  - LLM local
+  - RAG
+  - QLoRA
+  - educación
+  - Qwen3
+references:
+  - type: thesis
+    title: "Revisión sistemática y prototipado de LLMs Local-First con RAG y QLoRA para apoyo docente en entornos con conectividad limitada"
+    authors:
+      - family-names: Hidalgo
+        given-names: Alonso
+      - family-names: Meza
+        given-names: Francisco
+    institution:
+      name: "Universidad Arturo Prat, Facultad de Ingeniería y Arquitectura"
+    year: 2026

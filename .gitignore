@@ -1,0 +1,41 @@
+# Entornos y dependencias
+.venv*/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Modelos (se descargan aparte)
+*.gguf
+*.safetensors
+backend/modelos/
+
+# Datos locales del prototipo
+backend/datos/
+backend/.ollama-local/
+backend/.didacta-local/
+experimentador/resultados/*
+!experimentador/resultados/.gitkeep
+
+# Corpus descargado
+datos/corpus/pdf/
+
+# Compilaciones
+frontend/dist/
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Secretos
+.env
+*.key

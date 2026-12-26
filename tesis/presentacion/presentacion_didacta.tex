@@ -1,0 +1,959 @@
+% ==============================================================================
+% Plantilla de Presentación y Defensa Oral del Trabajo de Título (ICCI - UNAP)
+% Archivo: presentacion_didacta.tex (adaptado de presentacion_icci.tex)
+% Autor: Dr. Mauricio Oyarzún Silva
+% Versión Plantilla: 1.0
+% Fecha Última Modificación: 10 de diciembre de 2026
+% Referencia: Guía de Estructura, Formato y Recomendaciones para la
+%             Presentación y Defensa Oral del Trabajo de Título
+% ==============================================================================
+%
+% Estructura:
+%   1. Preportada corporativa
+%   2. Portada institucional (réplica de la portada del trabajo de título)
+%   3. Cuerpo numerado "x de n"
+%   4. Anexos sin numeración (no cuentan para n)
+%   5. Portada de cierre (idéntica a la portada)
+%   6. Postportada corporativa (idéntica a la preportada)
+%
+% Compilación:
+%   pdflatex presentacion_icci.tex
+%   pdflatex presentacion_icci.tex   % segunda pasada para "x de n"
+%
+% ==============================================================================
+
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ─── Codificación e idioma ────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,shorthands=off]{babel}
+
+% ─── Matemáticas, gráficos y tablas ──────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,decorations.pathreplacing,shapes,shapes.geometric,arrows.meta,calc,fit,backgrounds}
+
+% ─── Código fuente ───────────────────────────────────────────────────────────
+\usepackage{listings}
+
+% ─── Video incrustado, enlaces y códigos QR ──────────────────────────────────
+\usepackage{multimedia}
+\usepackage{qrcode}
+
+% ─── Referencias de página para "x de n" ─────────────────────────────────────
+\usepackage{refcount}
+
+% ─── Paleta corporativa ──────────────────────────────────────────────────────
+\definecolor{unapcyan}{HTML}{009BB3}
+\definecolor{unapblue}{HTML}{005995}
+\definecolor{unapgray}{HTML}{3D4B5C}
+\definecolor{unapbg}{HTML}{F4F8FB}
+\definecolor{codegray}{HTML}{F8F9FA}
+
+% ─── Tema y colores ──────────────────────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{headline}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\AtBeginDocument{%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\lstlistingname}{Código}%
+}
+
+\setbeamercolor{structure}{fg=unapblue}
+\setbeamercolor{frametitle}{bg=unapblue,fg=white}
+\setbeamercolor{title}{fg=unapblue}
+\setbeamercolor{block title}{bg=unapblue,fg=white}
+\setbeamercolor{block body}{bg=unapbg,fg=black}
+\setbeamercolor{block title example}{bg=unapcyan,fg=white}
+\setbeamercolor{block body example}{bg=unapbg,fg=black}
+\setbeamercolor{block title alerted}{bg=unapgray,fg=white}
+\setbeamercolor{block body alerted}{bg=unapbg,fg=black}
+\setbeamercolor{footline}{bg=white,fg=unapgray}
+\setbeamerfont{footline}{size=\fontsize{6.6}{7.6}\selectfont}
+
+% ─── Metadatos del PDF y de la portada ───────────────────────────────────────
+\newcommand{\titulotrabajo}{REVISIÓN SISTEMÁTICA Y PROTOTIPADO DE LLMS LOCAL-FIRST CON RAG Y QLORA PARA APOYO DOCENTE EN ENTORNOS CON CONECTIVIDAD LIMITADA}
+\newcommand{\estudiante}{Alonso Hidalgo y Francisco Meza}
+\newcommand{\nombrecorto}{A. Hidalgo y F. Meza} % Nombre abreviado para el pie de página
+\newcommand{\rut}{[XX.XXX.XXX-X]}
+\newcommand{\carrera}{INGENIERÍA CIVIL EN COMPUTACIÓN E INFORMÁTICA}
+\newcommand{\grado}{INGENIERO CIVIL EN COMPUTACIÓN E INFORMÁTICA}
+\newcommand{\profesorpatrocinante}{Mauricio Oyarzún Silva}
+\newcommand{\profesorcolaborador}{[Nombre Completo del Profesor Colaborador]}
+\newcommand{\ciudad}{IQUIQUE -- CHILE}
+\newcommand{\ano}{\the\year} % Año automático; para fijarlo: \renewcommand{\ano}{2027}
+
+\title[\titulotrabajo]{\titulotrabajo}
+\subtitle{Presentación y Defensa Oral del Trabajo de Título}
+\author[\estudiante]{\estudiante}
+\institute[UNAP]{Facultad de Ingeniería y Arquitectura \\ Universidad Arturo Prat}
+\date{\ano}
+
+% ─── Pie de página: "x de n" solo en el cuerpo ───────────────────────────────
+% bodyStart y bodyEnd se marcan en la primera y última lámina del cuerpo.
+% Las láminas con [plain] (portadas y anexos) no muestran pie.
+\newcommand{\bodypage}{%
+  \ifcsname r@bodyStart\endcsname
+    \the\numexpr\thepage-\getpagerefnumber{bodyStart}+1\relax
+  \else
+    \thepage
+  \fi
+}
+
+\newcommand{\bodytotal}{%
+  \ifcsname r@bodyStart\endcsname
+    \ifcsname r@bodyEnd\endcsname
+      \the\numexpr\getpagerefnumber{bodyEnd}-\getpagerefnumber{bodyStart}+1\relax
+    \else
+      ?
+    \fi
+  \else
+    ?
+  \fi
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox to \paperwidth{%
+    \hspace*{0.6cm}%
+    \usebeamerfont{footline}\textcolor{unapgray}{\nombrecorto}%
+    \hfill
+    \usebeamerfont{footline}\textcolor{unapblue}{\bodypage\ de\ \bodytotal}%
+    \hspace*{0.6cm}%
+  }%
+  \vspace{2pt}%
+}
+
+% ─── Configuración de código fuente ─────────────────────────────────────────
+\lstdefinelanguage{Go}{
+  keywords={func, return, if, else, for, range, go, defer, chan, select, case,
+            default, map, interface, struct, type, var, const, package, import,
+            string, int, bool, error, nil, true, false},
+  sensitive=true,
+  comment=[l]{//},
+  morestring=[b]",
+}
+
+\lstset{
+  backgroundcolor=\color{codegray},
+  commentstyle=\color{green!45!black}\itshape,
+  keywordstyle=\color{unapblue}\bfseries,
+  stringstyle=\color{purple},
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{unapgray!40},
+  framesep=4pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  captionpos=b,
+}
+
+\setbeamertemplate{bibliography item}[text]
+
+% ─── Macros de portada y preportada ─────────────────────────────────────────
+\newcommand{\preportadaframe}{%
+  {\setbeamertemplate{background}{%
+      \includegraphics[width=\paperwidth,height=\paperheight]{img/unap_preportada.png}}%
+   \begin{frame}[plain]\end{frame}}%
+}
+
+\newcommand{\portadaframe}{%
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[unapblue] (current page.north west) rectangle ([xshift=0.38cm]current page.south west);
+    \fill[unapcyan] ([xshift=0.38cm]current page.north west) rectangle ([xshift=0.50cm]current page.south west);
+  \end{tikzpicture}%
+  \vspace*{0.05cm}
+  \hspace*{0.5cm}%
+  \begin{minipage}[t]{0.90\textwidth}
+    \centering
+    \includegraphics[width=2.0cm]{img/logo_unap_positivo.png}\\[0.06cm]
+    {\scriptsize\bfseries\color{unapblue} UNIVERSIDAD ARTURO PRAT}\\[0.03cm]
+    {\scriptsize\bfseries\color{unapblue} FACULTAD DE INGENIERÍA Y ARQUITECTURA}
+
+    \vspace{0.25cm}
+    {\tiny\bfseries\color{unapgray} TRABAJO DE TÍTULO PARA OPTAR AL TÍTULO PROFESIONAL DE\\[0.05cm]
+    \grado}
+
+    \vspace{0.20cm}
+    {\fontsize{13}{16}\selectfont\bfseries\color{unapblue} ``\titulotrabajo''\par}
+  \end{minipage}
+
+  \vfill
+  \hspace*{0.5cm}%
+  \begin{minipage}[t]{0.90\textwidth}
+    \begin{flushright}
+      {\tiny\bfseries ESTUDIANTES:} {\tiny \estudiante}\\[0.08cm]
+      {\tiny\bfseries PROFESOR PATROCINANTE:} {\tiny \profesorpatrocinante}
+    \end{flushright}
+
+    \vspace{0.15cm}
+    \centering
+    {\scriptsize\bfseries\color{unapgray} \ciudad\\ \ano}
+  \end{minipage}
+\end{frame}
+}
+
+% ─── Estilos TikZ comunes (Guía TikZ, sección 2.2) ───────────────────────────
+\tikzset{
+  caja/.style={rectangle, draw=unapblue, fill=unapblue!8, thick,
+    rounded corners, align=center, minimum height=0.8cm,
+    minimum width=2.2cm, font=\footnotesize},
+  caja2/.style={rectangle, draw=unapcyan, fill=unapcyan!12, thick,
+    rounded corners, align=center, minimum height=0.8cm,
+    minimum width=2.2cm, font=\footnotesize},
+  cajagris/.style={rectangle, draw=unapgray, fill=unapgray!6, thick, dashed,
+    rounded corners, align=center, minimum height=0.8cm,
+    minimum width=2.2cm, font=\footnotesize},
+  bus/.style={rectangle, draw=unapcyan, fill=unapcyan!15, thick,
+    rounded corners, align=center, minimum height=0.8cm,
+    minimum width=3.0cm, font=\footnotesize},
+  linea/.style={draw, -{Latex[scale=0.9]}, thick, unapgray},
+  etiqueta/.style={font=\scriptsize, text=unapgray},
+  brace/.style={decorate, decoration={brace, amplitude=6pt}, thick, unapcyan},
+  doc/.style={cylinder, shape border rotate=90, aspect=0.25, draw=unapblue,
+    fill=unapblue!8, thick, align=center, minimum height=1.1cm,
+    minimum width=1.9cm, font=\footnotesize}
+}
+\newcommand{\fuentelamina}[1]{{\footnotesize\color{unapgray} #1}}
+
+% ==============================================================================
+\begin{document}
+
+% 1. Preportada corporativa
+\preportadaframe
+
+% 2. Portada institucional
+\portadaframe
+
+% ==============================================================================
+% CUERPO — todas las láminas de esta parte se numeran "x de n"
+% ==============================================================================
+
+\begin{frame}{Ruta de la presentación}\label{bodyStart}
+  \tableofcontents
+\end{frame}
+
+\section{Problema e hipótesis}
+
+% ── 1 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{Los asistentes de IA dejan fuera a las escuelas sin conectividad}
+  \centering
+  \begin{tikzpicture}
+    \node[caja, minimum width=3.2cm, minimum height=1.3cm] (docente) {\textbf{Docente}\\prepara guías, actividades\\y evaluaciones};
+    \node[ellipse, draw=unapgray, fill=unapgray!8, thick, minimum width=3.2cm, minimum height=1.4cm,
+          align=center, font=\footnotesize, right=3.4cm of docente] (nube) {\textbf{Asistente de IA}\\en la nube};
+    \node[caja2, minimum width=3.2cm, minimum height=1.3cm, below=1.2cm of docente] (escuela) {\textbf{Escuela}\\conexión limitada\\y PC sin GPU};
+    \node[caja, minimum width=3.2cm, minimum height=1.3cm, right=3.4cm of escuela] (local) {\textbf{Alternativa}\\un modelo que corra\\en el mismo computador};
+    \draw[linea, dashed, red!65!black] (docente) -- node[above, etiqueta]{exige Internet estable} (nube);
+    \node[font=\Large\bfseries, text=red!65!black] at ($(docente.east)!0.5!(nube.west)+(0,-0.3)$) {$\times$};
+    \draw[linea] (escuela) -- node[left, etiqueta]{trabaja en} (docente);
+    \draw[linea, unapcyan] (escuela) -- node[above, etiqueta]{funciona sin red} (local);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \begin{alertblock}{Brecha}
+    No se sabe si un modelo local, con los programas de estudio y adaptado a tareas docentes, genera contenido curricularmente correcto.
+  \end{alertblock}
+\end{frame}
+
+% ── 2 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{Hipótesis: el sistema completo alcanza 80\,\% de precisión curricular}
+  \begin{block}{Pregunta de investigación}
+    ¿En qué medida RAG y QLoRA, en un modelo liviano sin GPU, permiten generar contenido docente con precisión curricular, y con qué costo en tiempo y memoria?
+  \end{block}
+  \vspace{0.2cm}
+  \begin{alertblock}{Hipótesis}
+    El modelo con RAG y QLoRA, ejecutado localmente, cumple tres condiciones:
+  \end{alertblock}
+  \vspace{0.15cm}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[caja, minimum width=3.6cm, minimum height=1.25cm] (h1) {\textbf{$\geq$ 80\,\%}\\de precisión curricular};
+    \node[caja, minimum width=3.6cm, minimum height=1.25cm, right=of h1] (h2) {\textbf{Mejor}\\que el mismo modelo\\sin RAG ni QLoRA};
+    \node[caja2, minimum width=3.6cm, minimum height=1.25cm, right=of h2] (h3) {\textbf{Local}\\sin GPU, sin Internet\\y con menos de 8~GB};
+  \end{tikzpicture}
+
+  \vspace{0.2cm}
+  \fuentelamina{Precisión curricular: porcentaje de respuestas que un docente califica con 3 o 4 puntos (de 4) en exactitud curricular.}
+\end{frame}
+
+% ── 3 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{Cuatro objetivos para construir y evaluar Didacta}
+  \begin{block}{Objetivo general}
+    Desarrollar y evaluar un prototipo de LLM local con RAG y QLoRA para apoyar tareas docentes en entornos con conectividad limitada.
+  \end{block}
+  \vspace{0.4cm}
+  \centering
+  \begin{tikzpicture}[node distance=0.55cm]
+    \node[caja, minimum width=2.6cm, minimum height=1.1cm, font=\small] (o1) {\textbf{1. Analizar}};
+    \node[caja, minimum width=2.6cm, minimum height=1.1cm, font=\small, right=of o1] (o2) {\textbf{2. Modelar}};
+    \node[caja, minimum width=2.6cm, minimum height=1.1cm, font=\small, right=of o2] (o3) {\textbf{3. Implementar}};
+    \node[caja2, minimum width=2.6cm, minimum height=1.1cm, font=\small, right=of o3] (o4) {\textbf{4. Validar}};
+    \draw[linea] (o1) -- (o2); \draw[linea] (o2) -- (o3); \draw[linea] (o3) -- (o4);
+    \node[etiqueta, below=0.2cm of o1, text width=2.7cm, align=center] {revisión sistemática\\de la literatura};
+    \node[etiqueta, below=0.2cm of o2, text width=2.7cm, align=center] {arquitectura local\\con RAG y QLoRA};
+    \node[etiqueta, below=0.2cm of o3, text width=2.7cm, align=center] {prototipo Didacta\\en PC de aula};
+    \node[etiqueta, below=0.2cm of o4, text width=2.7cm, align=center] {precisión curricular,\\tiempo y memoria};
+  \end{tikzpicture}
+\end{frame}
+
+\section{Fundamentos y estado del arte}
+
+% ── 4 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{RAG aporta conocimiento y QLoRA adapta el comportamiento}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    % RAG
+    \node[caja, minimum width=2.1cm] (q) {Pregunta\\del docente};
+    \node[doc, right=of q] (prog) {Programas\\de estudio};
+    \node[caja, minimum width=2.1cm, right=of prog] (pas) {5 pasajes\\más parecidos};
+    \node[bus, minimum width=2.3cm, right=of pas] (llm) {Modelo de\\lenguaje};
+    \node[caja2, minimum width=2.1cm, right=of llm] (resp) {Respuesta\\con referencias};
+    \draw[linea] (q) -- (prog);
+    \draw[linea] (prog) -- (pas);
+    \draw[linea] (pas) -- (llm);
+    \draw[linea] (llm) -- (resp);
+    \node[draw=unapcyan, dashed, thick, rounded corners, fit=(q)(prog)(resp), inner sep=7pt] (grag) {};
+    \node[font=\small\bfseries, text=unapblue, anchor=south west] at (grag.north west) {RAG: consulta los documentos antes de responder [1]};
+    % QLoRA
+    \node[caja, minimum width=2.8cm, below=2.0cm of pas, xshift=-2.6cm] (base) {Modelo original\\(congelado)};
+    \node[font=\Large\bfseries, text=unapgray, right=0.25cm of base] (mas) {+};
+    \node[caja2, minimum width=2.8cm, right=0.25cm of mas] (adap) {Ajuste pequeño\\entrenado con ejemplos};
+    \node[bus, minimum width=2.8cm, right=0.9cm of adap] (mod) {Modelo adaptado\\a tareas docentes};
+    \draw[linea] (adap) -- (mod);
+    \node[draw=unapcyan, dashed, thick, rounded corners, fit=(base)(mod), inner sep=7pt] (gq) {};
+    \node[font=\small\bfseries, text=unapblue, anchor=south west] at (gq.north west) {QLoRA: entrena solo un ajuste pequeño, con poca memoria [2, 3]};
+  \end{tikzpicture}
+
+  \vspace{0.25cm}
+  \fuentelamina{Ambos se usan con Qwen3-4B cuantizado a 4 bits, ejecutado con Ollama solo en CPU.}
+\end{frame}
+
+% ── 5 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{De 300 registros, 15 estudios guiaron el diseño}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \foreach \y/\w/\n/\t/\c in {4/5.4/300/registros recuperados/unapblue!8,
+                                   3/4.7/222/estudios únicos/unapblue!14,
+                                   2/4.0/125/elegibles/unapblue!22,
+                                   1/3.4/37/conjunto principal/unapcyan!25,
+                                   0/3.4/15/en profundidad/unapcyan!45} {
+          \node[draw=unapblue, fill=\c, thick, rounded corners, minimum width=\w cm,
+                minimum height=0.62cm, font=\footnotesize] at (0,\y*0.8) {\textbf{\n}\; \t};
+        }
+      \end{tikzpicture}\\[0.1cm]
+      \fuentelamina{Flujo PRISMA. Fuente: elaboración propia.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \textbf{RAG en educación:} mejora el respaldo, no asegura calidad pedagógica (P-09).
+        \item \textbf{QLoRA:} ahorra memoria al entrenar, no al generar (P-21).
+        \item \textbf{RAG + ajuste:} mejora en dominios biomédico y legal (P-36).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── 6 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{Faltaba evaluar RAG y QLoRA juntos, sin Internet y en hardware común}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95, transform shape]
+        \fill[unapblue!25, fill opacity=0.55, draw=unapblue, thick] (0,0) circle (1.6);
+        \fill[unapcyan!25, fill opacity=0.55, draw=unapcyan, thick] (1.9,0) circle (1.6);
+        \fill[unapgray!20, fill opacity=0.55, draw=unapgray, thick] (0.95,1.55) circle (1.6);
+        \node[font=\footnotesize\bfseries, text=unapblue] at (-0.6,-0.35) {RAG};
+        \node[font=\footnotesize\bfseries, text=unapcyan!70!black] at (2.5,-0.35) {QLoRA};
+        \node[font=\footnotesize\bfseries, text=unapgray, align=center] at (0.95,2.35) {Local, sin Internet\\y sin GPU};
+        \node[font=\scriptsize\bfseries, align=center] at (0.95,0.55) {Este\\trabajo};
+        \node[etiqueta] at (0.95,-0.6) {P-36};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{Vacío que se aborda}
+        Medir el aporte de RAG y de QLoRA, por separado y juntos, con contenidos curriculares y en computadores de aula.
+      \end{alertblock}
+      \vspace{0.2cm}
+      \begin{block}{Línea base}
+        El mismo modelo, sin RAG ni QLoRA.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Didacta}
+
+% ── 7 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{Didacta funciona completo en el computador del docente}
+  \centering
+  \begin{tikzpicture}[node distance=0.9cm and 0.8cm]
+    \node[caja, minimum width=1.6cm] (doc) {Docente};
+    \node[caja, minimum width=2.4cm, right=of doc] (ui) {Interfaz web\\(cuaderno)};
+    \node[caja, minimum width=2.4cm, right=of ui] (srv) {Servidor local};
+    \node[bus, minimum width=2.6cm, right=of srv] (llm) {Ollama: Qwen3-4B\\(solo CPU)};
+    \node[caja2, minimum width=2.4cm, above=of srv] (rag) {Recuperador\\E5 + FAISS};
+    \node[doc, above=0.75cm of ui] (pdf) {6 programas\\MINEDUC};
+    \node[cajagris, minimum width=2.6cm, below=1.2cm of llm] (colab) {Ajuste QLoRA\\(Colab, una vez)};
+    \draw[linea, <->] (doc) -- (ui);
+    \draw[linea, <->] (ui) -- (srv);
+    \draw[linea, <->] (srv) -- node[right, etiqueta]{5 pasajes} (rag);
+    \draw[linea, <->] (srv) -- (llm);
+    \draw[linea] (pdf) -- (rag);
+    \begin{scope}[on background layer]
+      \node[draw=unapblue, thick, rounded corners, fill=unapbg, fit=(doc)(pdf)(rag)(llm), inner sep=9pt] (pc) {};
+    \end{scope}
+    \draw[linea, dashed] (colab) -- node[right, etiqueta]{modelo adaptado} (llm);
+    \node[font=\footnotesize\bfseries, text=unapblue, anchor=south west] at (pc.north west) {Computador del docente: sin Internet};
+  \end{tikzpicture}
+
+  \vspace{0.2cm}
+  \fuentelamina{Fuente: elaboración propia. El ajuste se hace una sola vez fuera del equipo.}
+\end{frame}
+
+% ── 8 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{La recuperación R01 fue la más precisa y la más liviana}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.05cm, y=4.2cm]
+        \draw[linea] (0,0) -- (0,0.88) node[above, etiqueta] {Recall@5};
+        \draw[unapgray, thick] (0,0) -- (4.4,0);
+        \foreach \x/\v/\t/\l/\c in {0.6/0.717/{0,72}/R01/unapcyan, 1.6/0.550/{0,55}/R02/unapgray!45,
+                                   2.6/0.633/{0,63}/R03/unapgray!45, 3.6/0.550/{0,55}/R04/unapgray!45} {
+          \fill[\c] (\x-0.3,0) rectangle (\x+0.3,\v);
+          \node[font=\footnotesize, above] at (\x,\v) {\t};
+          \node[font=\footnotesize, below] at (\x,0) {\l};
+        }
+      \end{tikzpicture}\\[0.1cm]
+      \fuentelamina{Proporción de evidencias encontradas entre los 5 primeros pasajes (30 consultas).}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item Fragmentos de 192 tokens.
+        \item Modelo de embeddings E5.
+        \item 44~ms por búsqueda.
+        \item R02 y R04 tardan 14 veces más.
+      \end{itemize}
+      \vspace{0.15cm}
+      \fuentelamina{Costo por consulta $O(N\cdot d)$: 3526 fragmentos $\times$ 384 dimensiones.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── 9 ─────────────────────────────────────────────────────────────────────────
+\begin{frame}{El mejor ajuste QLoRA se obtuvo en la segunda época}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.05cm, y=1.55cm]
+        \fill[unapcyan!12] (2.5,0) rectangle (5.3,2.4);
+        \node[etiqueta] at (3.9,0.2) {sobreajuste};
+        \foreach \y in {0.5,1.0,1.5,2.0} {\draw[unapgray!25] (0.6,\y) -- (5.3,\y); \node[etiqueta, left] at (0.6,\y) {\y};}
+        \draw[linea] (0.6,0) -- (5.5,0) node[right, etiqueta] {Época};
+        \draw[linea] (0.6,0) -- (0.6,2.5) node[above, etiqueta] {Pérdida};
+        \foreach \x in {1,...,5} {\node[etiqueta, below] at (\x,0) {\x};}
+        \draw[very thick, unapblue] (1,1.495) -- (2,1.100) -- (3,0.785) -- (4,0.474) -- (5,0.286);
+        \draw[very thick, unapcyan!80!black, dashed] (1,1.604) -- (2,1.569) -- (3,1.705) -- (4,1.965) -- (5,2.246);
+        \foreach \x/\y in {1/1.495,2/1.100,3/0.785,4/0.474,5/0.286} {\fill[unapblue] (\x,\y) circle (0.05);}
+        \foreach \x/\y in {1/1.604,2/1.569,3/1.705,4/1.965,5/2.246} {\fill[unapcyan!80!black] (\x,\y) circle (0.05);}
+        \draw[red!65!black, thick] (2,1.569) circle (0.13);
+        \node[etiqueta, text=red!65!black, above] at (2,1.68) {elegido};
+        \node[etiqueta, text=unapblue] at (4.5,0.6) {entrenamiento};
+        \node[etiqueta, text=unapcyan!70!black] at (4.2,2.25) {validación};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item Ajuste en Colab: 35 minutos.
+        \item 216 solicitudes con respuesta de referencia.
+        \item Desde la época 3, la validación empeora.
+        \item Se conservó la época 2.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Diseño experimental}
+
+% ── 10 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{Cuatro condiciones aíslan el aporte de cada técnica}
+  \centering
+  \begin{tikzpicture}[node distance=1.5cm and 3.0cm]
+    \node[caja, minimum width=3.0cm, minimum height=1.2cm, fill=unapgray!15, draw=unapgray, font=\small] (e1) {\textbf{E01}\\línea base};
+    \node[caja, minimum width=3.0cm, minimum height=1.2cm, font=\small, right=of e1] (e2) {\textbf{E02}\\con RAG};
+    \node[caja, minimum width=3.0cm, minimum height=1.2cm, font=\small, below=of e1] (e3) {\textbf{E03}\\con QLoRA};
+    \node[caja2, minimum width=3.0cm, minimum height=1.2cm, font=\small, below=of e2] (e4) {\textbf{E04}\\RAG + QLoRA};
+    \draw[linea] (e1) -- node[above, etiqueta]{+ programas de estudio} (e2);
+    \draw[linea] (e3) -- node[above, etiqueta]{+ programas de estudio} (e4);
+    \draw[linea] (e1) -- node[left, etiqueta]{+ ajuste} (e3);
+    \draw[linea] (e2) -- node[right, etiqueta]{+ ajuste} (e4);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \fuentelamina{Todo lo demás se mantuvo igual: cuantización, instrucciones, documentos y parámetros de generación.}
+\end{frame}
+
+% ── 11 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{15 solicitudes, 4 equipos y un docente que evaluó sin conocer la condición}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[caja, minimum width=2.3cm, minimum height=1.25cm] (s) {\textbf{15 solicitudes}\\3.° y 4.° básico\\3 asignaturas};
+    \node[caja, minimum width=2.3cm, minimum height=1.25cm, right=of s] (c) {\textbf{4 condiciones}\\E01 a E04};
+    \node[caja, minimum width=2.3cm, minimum height=1.25cm, right=of c] (p) {\textbf{4 computadores}\\sin GPU\\ni Internet};
+    \node[caja2, minimum width=2.3cm, minimum height=1.25cm, right=of p] (r) {\textbf{60 respuestas}\\en orden\\aleatorio};
+    \node[caja2, minimum width=2.3cm, minimum height=1.25cm, right=of r] (d) {\textbf{Docente}\\rúbrica\\de 0 a 4};
+    \draw[linea] (s) -- (c); \draw[linea] (c) -- (p); \draw[linea] (p) -- (r); \draw[linea] (r) -- (d);
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{En cada computador se midió}
+        Espera hasta el primer texto, tiempo total y pico de memoria RAM.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{El docente evaluó}
+        Exactitud curricular, cumplimiento, claridad y utilidad, de 0 a 4 cada una.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \fuentelamina{Generación repetible: temperatura 0 y semilla 42.}
+\end{frame}
+
+\section{Resultados}
+
+% ── 12 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{Ninguna condición alcanzó el 80\,\% de precisión curricular}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.15cm, y=0.036cm]
+        \foreach \yv in {20,40,60,100} {\draw[unapgray!20] (0,\yv) -- (4.6,\yv);}
+        \draw[linea] (0,0) -- (0,108) node[above, etiqueta] {Precisión curricular (\%)};
+        \draw[unapgray, thick] (0,0) -- (4.6,0);
+        \foreach \yv in {0,20,40,60,80,100} {\node[etiqueta, left] at (0,\yv) {\yv};}
+        \draw[red!65!black, dashed, thick] (0,80) -- (4.6,80) node[right, etiqueta, text=red!65!black] {meta};
+        \foreach \x/\v/\t/\c/\l in {0.6/40/40/unapgray!45/E01, 1.7/66.7/67/unapcyan/E02, 2.8/26.7/27/unapblue!40/E03, 3.9/40/40/unapblue/E04} {
+          \fill[\c] (\x-0.3,0) rectangle (\x+0.3,\v);
+          \node[font=\footnotesize\bfseries, above] at (\x,\v) {\t\,\%};
+          \node[font=\footnotesize, below] at (\x,0) {\l};
+        }
+      \end{tikzpicture}\\[0.1cm]
+      \fuentelamina{60 respuestas evaluadas por un docente (15 por condición).}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Lectura}
+        \begin{itemize}
+          \item La mejor: \textbf{modelo base con RAG}, 67\,\%.
+          \item El sistema completo: 40\,\%, igual que la línea base.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── 13 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{RAG sube la calidad y este QLoRA la baja}
+  \centering
+  \begin{tikzpicture}[node distance=1.4cm and 3.2cm]
+    \node[caja, minimum width=2.8cm, minimum height=1.1cm, fill=unapgray!15, draw=unapgray, font=\small] (e1) {\textbf{E01}: 60 puntos};
+    \node[caja2, minimum width=2.8cm, minimum height=1.1cm, font=\small, right=of e1] (e2) {\textbf{E02}: 70 puntos};
+    \node[caja, minimum width=2.8cm, minimum height=1.1cm, font=\small, below=of e1] (e3) {\textbf{E03}: 53 puntos};
+    \node[caja, minimum width=2.8cm, minimum height=1.1cm, font=\small, below=of e2] (e4) {\textbf{E04}: 56 puntos};
+    \draw[linea, unapcyan!80!black, very thick] (e1) -- node[above, font=\small\bfseries, text=unapcyan!70!black]{RAG: $+10$} (e2);
+    \draw[linea, unapcyan!80!black, very thick] (e3) -- node[above, font=\small\bfseries, text=unapcyan!70!black]{RAG: $+3$} (e4);
+    \draw[linea, red!65!black, very thick] (e1) -- node[left, font=\small\bfseries, text=red!65!black]{QLoRA: $-7$} (e3);
+    \draw[linea, red!65!black, very thick] (e2) -- node[right, font=\small\bfseries, text=red!65!black]{QLoRA: $-15$} (e4);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item El modelo ajustado responde mucho más corto: de 612 a 189 tokens.
+    \item Al acortar, deja fuera parte de lo que el docente necesita.
+  \end{itemize}
+  \fuentelamina{Calificación media de 0 a 100 según la rúbrica docente.}
+\end{frame}
+
+% ── 14 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{RAG agrega espera y 8~GB de RAM resultó ser el límite}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.075cm, y=0.95cm]
+        \node[etiqueta, anchor=south west] at (0,4.5) {Espera hasta el primer texto (segundos)};
+        \foreach \y/\n/\a/\at/\b/\bt in {4/PC-01/8.6/{8,6}/44.9/{44,9}, 3/PC-02/5.4/{5,4}/16.2/{16,2},
+                                        2/PC-03/12.3/{12,3}/38.2/{38,2}, 1/PC-04/11.7/{11,7}/66.2/{66,2}} {
+          \node[font=\footnotesize, left] at (0,\y) {\n};
+          \fill[unapgray!45] (0,\y+0.05) rectangle (\a,\y+0.33);
+          \fill[unapcyan] (0,\y-0.33) rectangle (\b,\y-0.05);
+          \node[etiqueta, right] at (\a,\y+0.19) {\at};
+          \node[etiqueta, right] at (\b,\y-0.19) {\bt};
+        }
+        \fill[unapgray!45] (2,0.3) rectangle (6,0.5); \node[etiqueta, right] at (6,0.4) {E01 sin RAG};
+        \fill[unapcyan] (34,0.3) rectangle (38,0.5); \node[etiqueta, right] at (38,0.4) {E04 con RAG};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{block}{Memoria RAM}
+        \begin{itemize}
+          \item Torres: hasta 5~GiB.
+          \item Portátil de 16~GB: un pico de \textbf{8,04~GiB}.
+          \item Portátil de 8~GB: \textbf{31 de 60} ejecuciones fallaron.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \fuentelamina{Medianas por equipo; en PC-04, solo ejecuciones completadas.}
+\end{frame}
+
+\section{Discusión y cierre}
+
+% ── 15 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{RAG ayuda cuando la respuesta está en el programa de estudio}
+  \centering
+  \begin{tikzpicture}[node distance=0.45cm]
+    \node[caja, minimum width=4.1cm, minimum height=0.8cm, font=\small\bfseries] (t1) {Identificar qué enseñar};
+    \node[caja, minimum width=4.1cm, minimum height=0.8cm, font=\small\bfseries, right=of t1] (t2) {Crear una evaluación};
+    \node[caja, minimum width=4.1cm, minimum height=0.8cm, font=\small\bfseries, right=of t2] (t3) {Diseñar una actividad};
+    \node[caja2, minimum width=4.1cm, minimum height=1.7cm, text width=3.8cm, below=0.4cm of t1] (r1) {\textbf{RAG ayuda mucho}\\la respuesta ya está\\en el programa\\[0.05cm]{\scriptsize de 59 a 84 puntos}};
+    \node[cajagris, minimum width=4.1cm, minimum height=1.7cm, text width=3.8cm, below=0.4cm of t2] (r2) {\textbf{RAG no ayuda}\\los errores son de cálculo\\[0.05cm]{\scriptsize ``1~m $-$ 12~cm = 8~cm''}};
+    \node[cajagris, minimum width=4.1cm, minimum height=1.7cm, text width=3.8cm, below=0.4cm of t3] (r3) {\textbf{QLoRA perjudica}\\la respuesta corta omite pasos, materiales y tiempos};
+    \draw[linea] (t1) -- (r1); \draw[linea] (t2) -- (r2); \draw[linea] (t3) -- (r3);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \begin{alertblock}{En simple}
+    El programa le dice al modelo \emph{qué} enseñar, pero no revisa que el ejercicio esté bien hecho. El docente sigue siendo necesario.
+  \end{alertblock}
+\end{frame}
+
+% ── 16 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{Los resultados son preliminares por cuatro razones}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm and 0.6cm]
+    \node[caja, minimum width=5.6cm, minimum height=1.55cm, text width=5.3cm, font=\small] (a) {\textbf{Un solo docente evaluador}\\falta un segundo para comparar criterios};
+    \node[caja, minimum width=5.6cm, minimum height=1.55cm, text width=5.3cm, font=\small, right=of a] (b) {\textbf{Solo 15 solicitudes}\\diferencias pequeñas no se distinguen};
+    \node[caja, minimum width=5.6cm, minimum height=1.55cm, text width=5.3cm, font=\small, below=of a] (c) {\textbf{Calidad medida en un solo equipo}\\con iguales parámetros, cada equipo\\generó textos distintos};
+    \node[caja, minimum width=5.6cm, minimum height=1.55cm, text width=5.3cm, font=\small, below=of b] (d) {\textbf{Datos de ajuste sintéticos}\\respuestas generadas con ChatGPT};
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  \fuentelamina{Estas limitaciones están documentadas en el capítulo VI y orientan el trabajo futuro.}
+\end{frame}
+
+% ── 17 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{Qué aporta este trabajo y qué sigue}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Aportes}
+        \begin{itemize}
+          \item Evidencia de que RAG aporta y este QLoRA no, sin conexión.
+          \item Qué tareas mejora RAG y cuáles no.
+          \item Prototipo y banco de evaluación reutilizables.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Trabajo futuro}
+        \begin{itemize}
+          \item \textbf{Aprender del docente:} reentrenar QLoRA con sus correcciones del formulario.
+          \item \textbf{Hardware mínimo:} probar modelos más pequeños en equipos de 8~GB.
+          \item \textbf{Más evidencia:} más docentes y más solicitudes.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \fuentelamina{Publicaciones: aún no hay; los resultados son la base para un artículo.}
+\end{frame}
+
+% ── 18 ────────────────────────────────────────────────────────────────────────
+\begin{frame}{Dictamen: la hipótesis se rechaza}
+  \begin{alertblock}{Hipótesis}
+    RAG y QLoRA en local alcanzan al menos 80\,\% de precisión curricular y superan a la línea base.\\
+    \textbf{Se rechaza} (de forma preliminar).
+  \end{alertblock}
+  \vspace{0.3cm}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[caja2, minimum width=4.0cm, minimum height=1.9cm, text width=3.7cm, font=\small] (i1) {\textbf{RAG aporta}\\con los programas, la precisión sube de 40\,\% a 67\,\%};
+    \node[caja, minimum width=4.0cm, minimum height=1.9cm, text width=3.7cm, font=\small, right=of i1] (i2) {\textbf{Este QLoRA resta}\\respuestas más cortas y de menor calidad};
+    \node[caja, minimum width=4.0cm, minimum height=1.9cm, text width=3.7cm, font=\small, right=of i2] (i3) {\textbf{Local es viable}\\en CPU con 16~GB; con 8~GB no fue estable};
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  {\small\color{unapblue}\textbf{Sin nube ni GPU, conviene priorizar una buena recuperación de los programas antes que adaptar el modelo.}}
+\end{frame}
+
+% ── Referencias ──────────────────────────────────────────────────────────────
+\begin{frame}{Referencias}
+  \scriptsize
+  \begin{thebibliography}{9}
+    \bibitem{lewis} [1] LEWIS, Patrick et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. En: \emph{Advances in Neural Information Processing Systems 33}. 2020, pp. 9459--9474.
+    \bibitem{hu} [2] HU, Edward J. et al. LoRA: Low-Rank Adaptation of Large Language Models. En: \emph{ICLR}. 2022. DOI: 10.48550/arXiv.2106.09685.
+    \bibitem{dettmers} [3] = [P-21] DETTMERS, Tim; PAGNONI, Artidoro; HOLTZMAN, Ari y ZETTLEMOYER, Luke. QLoRA: Efficient Finetuning of Quantized LLMs. En: \emph{Advances in Neural Information Processing Systems 36}. 2023. DOI: 10.52202/075280-0441.
+    \bibitem{henkel} [P-09] HENKEL, Owen et al. Retrieval-Augmented Generation to Improve Math Question-Answering. En: \emph{Proceedings of EDM 2024}. 2024, pp. 315--320.
+    \bibitem{venganti} [P-36] VENGANTI, Vijayakumar y RAYARAO, Seetaram Rao. AdaptiRAG. En: \emph{2026 ICAISET}. IEEE, 2026. DOI: 10.1109/ICAISET66439.2026.11541964.
+  \end{thebibliography}
+\end{frame}
+
+% ── Cierre ───────────────────────────────────────────────────────────────────
+\begin{frame}{Cierre y preguntas}
+  \vspace*{\fill}
+  \centering
+  {\Large\bfseries\color{unapblue} Gracias.}\\[0.3cm]
+  {\large Quedamos atentos a sus preguntas.}
+  \vspace*{\fill}
+  \label{bodyEnd}
+\end{frame}
+
+% ==============================================================================
+% CIERRE — portada idéntica y postportada corporativa
+% ==============================================================================
+
+\portadaframe
+\preportadaframe
+
+% ==============================================================================
+% RESPALDO PARA PREGUNTAS — sin numeración y sin contar para n
+% ==============================================================================
+
+\begin{frame}[plain]
+  \centering
+  {\Huge\bfseries\color{unapblue} RESPALDO}\\[0.3cm]
+  {\small\color{unapgray} Láminas para posibles preguntas de la Comisión.}
+\end{frame}
+
+\begin{frame}[plain]{R1. ¿Las diferencias son estadísticamente significativas?}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      \textbf{Comparación} & \textbf{$\Delta$ calificación} & \textbf{$p$ Wilcoxon} & \textbf{$p$ McNemar (precisión)} \\
+      \midrule
+      E02 $-$ E01 (efecto de RAG) & $+10{,}4$ & 0,125 & 0,219 \\
+      E03 $-$ E01 (efecto de QLoRA) & $-7{,}1$ & 0,194 & 0,688 \\
+      E04 $-$ E01 (sistema completo) & $-4{,}2$ & 0,575 & 1,000 \\
+      E04 $-$ E02 (QLoRA sobre RAG) & $\mathbf{-14{,}6}$ & $\mathbf{0{,}005}$ & 0,219 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}\small
+    \item Única diferencia significativa: E04 $-$ E02; resiste Bonferroni ($0{,}05/4=0{,}0125$).
+    \item RAG mejora en 8 solicitudes y empeora en 4: tendencia positiva, no significativa con $n=15$.
+    \item Wilcoxon de rangos con signo sobre 15 pares; McNemar exacto para la precisión.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{R2. ¿Cuál es la incertidumbre de la precisión curricular?}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Definición}
+        \[
+          P_c=\frac{1}{15}\sum_{s=1}^{15}\mathbf{1}\left[e_{s,c}\geq 3\right]
+        \]
+        \small $e_{s,c}$: puntaje (0--4) en exactitud curricular de la solicitud $s$ en la condición $c$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{table}
+        \centering
+        \small
+        \begin{tabular}{lcc}
+          \toprule
+          & \textbf{Precisión} & \textbf{IC 95\,\% (Wilson)} \\
+          \midrule
+          E01 & 40\,\% (6/15) & 19,8--64,3\,\% \\
+          E02 & 67\,\% (10/15) & 41,7--84,8\,\% \\
+          E03 & 27\,\% (4/15) & 10,9--52,0\,\% \\
+          E04 & 40\,\% (6/15) & 19,8--64,3\,\% \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \fuentelamina{Incluso el límite superior de E04 (64,3\,\%) queda bajo la meta del 80\,\%.}
+\end{frame}
+
+\begin{frame}[plain]{R3. ¿Cómo se evaluó la calidad?}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Procedimiento}
+        \small
+        \begin{itemize}
+          \item 60 respuestas (15 solicitudes $\times$ 4 condiciones), repetición 1 de PC-01.
+          \item Códigos 01--60 en orden aleatorio (semilla 20261221), sin dos respuestas seguidas de la misma solicitud.
+          \item Rúbrica 0--4 en cuatro dimensiones, información incorrecta y tiempo de corrección.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Evaluador}
+        \small Docente con 3 años de experiencia en Lenguaje, Matemática y Ciencias de 3.° y 4.° básico; participó con consentimiento y de forma anónima.
+      \end{block}
+      \begin{alertblock}{Pendiente}
+        \small Segundo docente para calcular kappa de Cohen ponderado.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{R4. Calidad por dimensión, tipo de tarea y asignatura}
+  \begin{columns}[t]
+    \begin{column}{0.32\textwidth}
+      \centering\scriptsize
+      \begin{tabular}{lcccc}
+        \toprule
+         & \textbf{Ex.} & \textbf{Cu.} & \textbf{Cl.} & \textbf{Ut.} \\
+        \midrule
+        E01 & 2,13 & 2,73 & 2,67 & 2,07 \\
+        E02 & 2,80 & 3,13 & 2,87 & 2,47 \\
+        E03 & 2,00 & 2,33 & 2,40 & 1,73 \\
+        E04 & 2,13 & 2,40 & 2,60 & 1,80 \\
+        \bottomrule
+      \end{tabular}\\[0.1cm]
+      Media por dimensión (0--4)
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering\scriptsize
+      \begin{tabular}{lcccc}
+        \toprule
+         & \textbf{E01} & \textbf{E02} & \textbf{E03} & \textbf{E04} \\
+        \midrule
+        Orientación & 58,8 & 83,8 & 51,2 & 65,0 \\
+        Evaluación & 62,5 & 57,5 & 62,5 & 53,8 \\
+        Actividad & 58,8 & 70,0 & 45,0 & 48,8 \\
+        \bottomrule
+      \end{tabular}\\[0.1cm]
+      Calificación por tipo de tarea
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering\scriptsize
+      \begin{tabular}{lcccc}
+        \toprule
+         & \textbf{E01} & \textbf{E02} & \textbf{E03} & \textbf{E04} \\
+        \midrule
+        Matem. & 83,8 & 73,8 & 62,5 & 50,0 \\
+        Ciencias & 45,0 & 71,2 & 50,0 & 66,2 \\
+        Lenguaje & 51,2 & 66,2 & 46,2 & 51,2 \\
+        \bottomrule
+      \end{tabular}\\[0.1cm]
+      Calificación por asignatura
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item Pasajes del programa correcto: Ciencias 24/25, Matemática 17/25, Lenguaje 11/25.
+    \item Con un solo pasaje correcto (V03, V08, V15), RAG bajó la calificación 16,7 puntos en promedio.
+    \item Respuestas listas en menos de 5 minutos: E01 5, E02 8, E03 4, E04 4.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{R5. Otros casos de falla confirmados por el docente}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{V08: cita no pertinente (E02)}
+        \small Responde sobre vistas de cuerpos 3D citando páginas de \textbf{diagramas de puntos}. La página existe, pero no respalda la afirmación. Solo 1 de 5 pasajes era del programa pedido.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{V04: error en las cuatro condiciones}
+        \small Experimentos sobre el aire que no demuestran lo que pretenden. El docente indicó que las cuatro respuestas debían rehacerse.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{exampleblock}{V05 completo (E04)}
+    \small Compara cuerdas de 1~m y 12~cm y asigna el punto a 8~cm (correcto: 88~cm). El docente encontró además un error de escala; exactitud 1 y más de 15 minutos de corrección. En la misma solicitud, E03 resolvió bien y obtuvo 87,5 puntos.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[plain]{R6. Selección de la configuración de recuperación}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{llcccc}
+      \toprule
+      \textbf{ID} & \textbf{Fragmentación y modelo} & \textbf{Recall@5} & \textbf{MRR@5} & \textbf{Mediana (ms)} & \textbf{RSS (MiB)} \\
+      \midrule
+      \textbf{R01} & \textbf{Fija + E5 (384)} & \textbf{0,717} & \textbf{0,532} & 44 & 1210 \\
+      R02 & Fija + Qwen Emb. (1024) & 0,550 & 0,507 & 625 & 2824 \\
+      R03 & Semántica + E5 (384) & 0,633 & 0,529 & 44 & 1213 \\
+      R04 & Semántica + Qwen Emb. (1024) & 0,550 & 0,519 & 630 & 2824 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \fuentelamina{30 consultas, 51 evidencias de referencia; $k=5$, sin filtros por curso ni asignatura.}
+\end{frame}
+
+\begin{frame}[plain]{R7. Detalle del ajuste QLoRA y de la inferencia}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Ajuste}
+        \small
+        \begin{itemize}
+          \item $r=16$, $\alpha=32$, \emph{dropout} 0,05; tasa $2\times10^{-4}$.
+          \item 5 épocas, semilla 42; se restauró la época 2.
+          \item 432 registros de entrenamiento (216 solicitudes, con y sin pasajes) y 108 de validación.
+          \item Colab A100: 34 min 37 s; pico de 7,02~GiB de GPU.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Inferencia}
+        \small
+        \begin{itemize}
+          \item Qwen3-4B \texttt{Q4\_K\_M} en Ollama.
+          \item Contexto 4096, salida máx.\ 768 tokens.
+          \item Temperatura 0, semilla 42, 6 hilos, 0 capas en GPU.
+          \item El GGUF base es el oficial; el adaptado se convirtió localmente.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{R8. ¿Por qué RAG demora más en unos equipos que en otros?}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+      \toprule
+      \textbf{Equipo} & \textbf{Entrada (tokens/s)} & \textbf{Procesar entrada (s)} & \textbf{Generación (tokens/s)} & \textbf{Primer texto (s)} \\
+      \midrule
+      PC-01 & 31,9 & 39,1 & 7,73 & 45,3 \\
+      PC-02 & 113,5 & 10,8 & 10,66 & 16,2 \\
+      PC-03 & 60,0 & 22,4 & 8,55 & 42,5 \\
+      PC-04 & 29,1 & 38,6 & 4,88 & 67,6 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}\small
+    \item Con RAG la entrada pasa de 184 a 1225 tokens; procesarla explica casi toda la espera.
+    \item PC-02 procesa la entrada 3,6 veces más rápido que PC-01, pero genera solo 1,4 veces más rápido: la entrada depende del cómputo y la generación de la memoria (Patel et al., ISCA 2024).
+    \item Con temperatura 0, el texto se repite dentro de un equipo, pero cambia entre equipos.
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+
+\end{document}

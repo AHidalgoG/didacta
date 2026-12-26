@@ -1,0 +1,11 @@
+/datos/
+/modelos/
+/.ollama-local/
+/.didacta-local/
+/.venv*/
+__pycache__/
+.pytest_cache/
+/pytest-cache-files-*/
+*.py[cod]
+*.gguf
+*.safetensors
